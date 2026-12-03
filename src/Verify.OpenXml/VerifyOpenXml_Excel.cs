@@ -658,10 +658,26 @@ public static partial class VerifyOpenXml
 
         if (double.TryParse(formula, NumberStyles.Float, CultureInfo.InvariantCulture, out var oa))
         {
-            return DateTime.FromOADate(oa).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            return FromExcelSerial(oa).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         }
 
         return formula;
+    }
+
+    // Excel counts 1900 as a leap year, a bug kept from Lotus 1-2-3, so its serial 60 is
+    // 1900-02-29, a day that never happened. The OLE Automation dates of DateTime.FromOADate start
+    // a day earlier (day 0 is 1899-12-30) to make up for it, so the two agree from serial 61
+    // (1900-03-01) on. Below that, Excel's day is the one after the OADate's: serial 1 is
+    // 1900-01-01 where FromOADate(1) is 1899-12-31. Serial 60 has no DateTime and reads as
+    // 1900-02-28. Serials below 1, which hold a time with no date, are left alone.
+    static DateTime FromExcelSerial(double serial)
+    {
+        if (serial is >= 1 and < 60)
+        {
+            return DateTime.FromOADate(serial + 1);
+        }
+
+        return DateTime.FromOADate(serial);
     }
 
     static (uint? First, uint? Last, string? Range) ParseSqref(string sqref)
@@ -1014,7 +1030,7 @@ public static partial class VerifyOpenXml
             {
                 if (double.TryParse(value, out var oaDate))
                 {
-                    var date = DateTime.FromOADate(oaDate);
+                    var date = FromExcelSerial(oaDate);
                     var dateString = DateFormatter.Convert(date);
                     if (counter.TryConvert(dateString, out var result))
                     {
@@ -1034,7 +1050,7 @@ public static partial class VerifyOpenXml
                 {
                     try
                     {
-                        var date = DateTime.FromOADate(numericValue);
+                        var date = FromExcelSerial(numericValue);
                         var dateString = DateFormatter.Convert(date);
                         if (counter.TryConvert(dateString, out var result))
                         {
