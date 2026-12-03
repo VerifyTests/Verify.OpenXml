@@ -363,7 +363,7 @@ public static partial class VerifyOpenXml
         var sharedStringItems = workbookPart.SharedStringTablePart?.SharedStringTable?.Elements<SharedStringItem>().ToList();
 
         var richTextColumns = FindRichTextColumns(worksheetPart, sharedStringItems, firstRow.RowIndex?.Value);
-        var validationsByColumn = BuildValidationsByColumn(worksheetPart);
+        var validationsByColumn = BuildValidationsByColumn(worksheetPart, IsDate1904(workbookPart));
         var requiredColumns = FindRequiredHighlightColumns(worksheetPart);
         var headerNotes = BuildHeaderNotes(worksheetPart, firstRow.RowIndex?.Value);
 
@@ -557,7 +557,7 @@ public static partial class VerifyOpenXml
             _ => null
         };
 
-    static Dictionary<uint, ColumnValidationInfo> BuildValidationsByColumn(WorksheetPart worksheetPart)
+    static Dictionary<uint, ColumnValidationInfo> BuildValidationsByColumn(WorksheetPart worksheetPart, bool date1904)
     {
         var result = new Dictionary<uint, ColumnValidationInfo>();
         var dataValidations = worksheetPart.Worksheet?.GetFirstChild<DataValidations>();
@@ -581,7 +581,7 @@ public static partial class VerifyOpenXml
                 continue;
             }
 
-            var info = BuildValidationInfo(validation, range);
+            var info = BuildValidationInfo(validation, range, date1904);
             for (var column = firstColumn.Value; column <= lastColumn.Value; column++)
             {
                 result[column] = info;
@@ -591,7 +591,7 @@ public static partial class VerifyOpenXml
         return result;
     }
 
-    static ColumnValidationInfo BuildValidationInfo(DataValidation validation, string? range)
+    static ColumnValidationInfo BuildValidationInfo(DataValidation validation, string? range, bool date1904)
     {
         var type = validation.Type?.InnerText;
         var op = validation.Operator?.InnerText;
@@ -608,8 +608,8 @@ public static partial class VerifyOpenXml
         }
         else if (validation.Type?.Value == DataValidationValues.Date)
         {
-            min = ParseDateFormula(f1);
-            max = ParseDateFormula(f2);
+            min = ParseDateFormula(f1, date1904);
+            max = ParseDateFormula(f2, date1904);
         }
         else
         {
@@ -649,7 +649,7 @@ public static partial class VerifyOpenXml
         return trimmed.Split(',');
     }
 
-    static string? ParseDateFormula(string? formula)
+    static string? ParseDateFormula(string? formula, bool date1904)
     {
         if (formula == null)
         {
@@ -658,20 +658,40 @@ public static partial class VerifyOpenXml
 
         if (double.TryParse(formula, NumberStyles.Float, CultureInfo.InvariantCulture, out var oa))
         {
-            return FromExcelSerial(oa).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            return FromExcelSerial(oa, date1904).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         }
 
         return formula;
     }
 
-    // Excel counts 1900 as a leap year, a bug kept from Lotus 1-2-3, so its serial 60 is
+    static bool IsDate1904(WorkbookPart workbookPart) =>
+        workbookPart.Workbook?.WorkbookProperties?.Date1904?.Value == true;
+
+    // The OADate of 1904-01-01, day 0 of the 1904 date system.
+    const int date1904Offset = 1462;
+
+    // A workbook uses one of two date systems, and its serials mean nothing without knowing which.
+    //
+    // The 1904 system (workbookPr date1904="1", the default of early Excel for the Mac) counts from
+    // 1904-01-01 as day 0 and has no leap-year bug, so a serial is the OADate less 1462.
+    //
+    // The 1900 system counts 1900 as a leap year, a bug kept from Lotus 1-2-3, so its serial 60 is
     // 1900-02-29, a day that never happened. The OLE Automation dates of DateTime.FromOADate start
     // a day earlier (day 0 is 1899-12-30) to make up for it, so the two agree from serial 61
     // (1900-03-01) on. Below that, Excel's day is the one after the OADate's: serial 1 is
     // 1900-01-01 where FromOADate(1) is 1899-12-31. Serial 60 has no DateTime and reads as
-    // 1900-02-28. Serials below 1, which hold a time with no date, are left alone.
-    static DateTime FromExcelSerial(double serial)
+    // 1900-02-28.
+    //
+    // In either system, serials below 1, which hold a time with no date, are left alone, so a time
+    // reads the same whichever system its workbook uses.
+    static DateTime FromExcelSerial(double serial, bool date1904)
     {
+        if (date1904 &&
+            serial >= 1)
+        {
+            return DateTime.FromOADate(serial + date1904Offset);
+        }
+
         if (serial is >= 1 and < 60)
         {
             return DateTime.FromOADate(serial + 1);
@@ -900,6 +920,7 @@ public static partial class VerifyOpenXml
     {
         var workbookPart = document.WorkbookPart!;
         var counter = Counter.Current;
+        var date1904 = IsDate1904(workbookPart);
         var page = 0;
 
         foreach (var sheet in workbookPart.Workbook!.Sheets!.Elements<Sheet>())
@@ -921,7 +942,7 @@ public static partial class VerifyOpenXml
             {
                 foreach (var cell in row.Elements<Cell>())
                 {
-                    var cellValue = GetCellValue(cell, workbookPart, sharedStringItems, counter);
+                    var cellValue = GetCellValue(cell, workbookPart, sharedStringItems, counter, date1904);
                     builder.Append(EscapeCsvValue(cellValue));
 
                     // Add formula if present
@@ -998,7 +1019,7 @@ public static partial class VerifyOpenXml
     }
 #endif
 
-    static string GetCellValue(Cell cell, WorkbookPart workbookPart, List<SharedStringItem>? sharedStringItems, Counter counter)
+    static string GetCellValue(Cell cell, WorkbookPart workbookPart, List<SharedStringItem>? sharedStringItems, Counter counter, bool date1904)
     {
         var value = cell.InnerText;
 
@@ -1030,7 +1051,7 @@ public static partial class VerifyOpenXml
             {
                 if (double.TryParse(value, out var oaDate))
                 {
-                    var date = FromExcelSerial(oaDate);
+                    var date = FromExcelSerial(oaDate, date1904);
                     var dateString = DateFormatter.Convert(date);
                     if (counter.TryConvert(dateString, out var result))
                     {
@@ -1050,7 +1071,7 @@ public static partial class VerifyOpenXml
                 {
                     try
                     {
-                        var date = FromExcelSerial(numericValue);
+                        var date = FromExcelSerial(numericValue, date1904);
                         var dateString = DateFormatter.Convert(date);
                         if (counter.TryConvert(dateString, out var result))
                         {
