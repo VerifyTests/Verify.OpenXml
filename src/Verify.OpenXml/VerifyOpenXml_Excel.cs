@@ -664,6 +664,35 @@ public static partial class VerifyOpenXml
         return formula;
     }
 
+    // A t="d" cell holds an ISO 8601 date, time or both (2020-10-01T06:30:00), not a serial, so
+    // the date system does not apply to it. One holding only a time is given 1899-12-30, the date a
+    // serial below 1 reads as, so a time reads the same whichever way its cell stores it. A number,
+    // which is not valid in such a cell but which some writers put there, is read as a serial.
+    static bool TryParseDateCell(string value, bool date1904, out DateTime date)
+    {
+        if (DateTime.TryParse(
+                value,
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind | DateTimeStyles.NoCurrentDateDefault,
+                out date))
+        {
+            if (date.Date == DateTime.MinValue)
+            {
+                date = DateTime.FromOADate(0).Add(date.TimeOfDay);
+            }
+
+            return true;
+        }
+
+        if (double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var serial))
+        {
+            date = FromExcelSerial(serial, date1904);
+            return true;
+        }
+
+        return false;
+    }
+
     static bool IsDate1904(WorkbookPart workbookPart) =>
         workbookPart.Workbook?.WorkbookProperties?.Date1904?.Value == true;
 
@@ -1049,9 +1078,8 @@ public static partial class VerifyOpenXml
             }
             else if (cell.DataType.Value == CellValues.Date)
             {
-                if (double.TryParse(value, out var oaDate))
+                if (TryParseDateCell(value, date1904, out var date))
                 {
-                    var date = FromExcelSerial(oaDate, date1904);
                     var dateString = DateFormatter.Convert(date);
                     if (counter.TryConvert(dateString, out var result))
                     {
