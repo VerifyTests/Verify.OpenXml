@@ -1,0 +1,29 @@
+﻿{
+  Document: {
+    Sheets: [
+      {
+        Name: Sheet1,
+        Columns: [
+          {
+            Name: Value,
+            ContainsRichText: false,
+            RequiredHighlight: false,
+            Validation: {
+              Type: date,
+              Operator: between,
+              Min: 1904-01-02,
+              Max: 2024-10-02,
+              AllowBlank: true,
+              ShowInputMessage: false,
+              ShowErrorMessage: false,
+              Range: 2-100
+            }
+          }
+        ]
+      }
+    ],
+    WorksheetCount: 1,
+    Date1904: true
+  },
+  PageCount: 1
+}
