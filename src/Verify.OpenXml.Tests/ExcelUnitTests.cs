@@ -388,11 +388,12 @@ public class ExcelUnitTests
     {
         var doc = CreateWorkbook(addStyles: true);
         var stylesPart = doc.WorkbookPart!.WorkbookStylesPart!;
-        stylesPart.Stylesheet!.Append(new CellFormats(
-            new CellFormat
-            {
-                NumberFormatId = numFormatId
-            }));
+        stylesPart.Stylesheet!.Append(
+            new CellFormats(
+                new CellFormat
+                {
+                    NumberFormatId = numFormatId
+                }));
 
         if (customFormatCode != null)
         {
@@ -412,11 +413,12 @@ public class ExcelUnitTests
     {
         var wsPart = wbPart.AddNewPart<WorksheetPart>();
         wsPart.Worksheet = new(new SheetData());
-        sheets.Append(new Sheet
-        {
-            Id = wbPart.GetIdOfPart(wsPart),
-            SheetId = id,
-            Name = name
-        });
+        sheets.Append(
+            new Sheet
+            {
+                Id = wbPart.GetIdOfPart(wsPart),
+                SheetId = id,
+                Name = name
+            });
     }
 }

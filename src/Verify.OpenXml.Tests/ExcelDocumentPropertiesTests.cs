@@ -32,12 +32,13 @@ public class ExcelDocumentPropertiesTests
                 }));
 
         var sheets = wbPart.Workbook.GetFirstChild<Sheets>()!;
-        sheets.Append(new Sheet
-        {
-            Id = wbPart.GetIdOfPart(wsPart),
-            SheetId = 1,
-            Name = "Sheet1"
-        });
+        sheets.Append(
+            new Sheet
+            {
+                Id = wbPart.GetIdOfPart(wsPart),
+                SheetId = 1,
+                Name = "Sheet1"
+            });
 
         // Core properties (docProps/core.xml). Written as an explicit part rather than via
         // PackageProperties so the values survive the clone into the deterministic xlsx target —

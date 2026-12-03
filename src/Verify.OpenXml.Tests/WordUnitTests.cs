@@ -13,6 +13,7 @@ using EmbedBoldFont = DocumentFormat.OpenXml.Wordprocessing.EmbedBoldFont;
 using EmbedItalicFont = DocumentFormat.OpenXml.Wordprocessing.EmbedItalicFont;
 using EmbedBoldItalicFont = DocumentFormat.OpenXml.Wordprocessing.EmbedBoldItalicFont;
 using CustomProps = DocumentFormat.OpenXml.CustomProperties.Properties;
+
 public class WordUnitTests
 {
     static WordprocessingDocument CreateDoc(Body? body = null)
@@ -311,11 +312,12 @@ public class WordUnitTests
         props.Append(MakeCustomProp("DateProp", pid++, new VTDate("2025-01-01T00:00:00Z")));
         props.Append(MakeCustomProp("StringProp", pid++, new VTLPWSTR("hello")));
         props.Append(MakeCustomProp("UnknownProp", pid++, new VTLPSTR("raw")));
-        props.Append(new CustomDocumentProperty
-        {
-            FormatId = "{D5CDD505-2E9C-101B-9397-08002B2CF9AE}",
-            PropertyId = pid
-        });
+        props.Append(
+            new CustomDocumentProperty
+            {
+                FormatId = "{D5CDD505-2E9C-101B-9397-08002B2CF9AE}",
+                PropertyId = pid
+            });
 
         var result = VerifyOpenXml.GetWordCustomProperties(doc)!;
         await Assert.That((bool)result["BoolProp"]!).IsTrue();

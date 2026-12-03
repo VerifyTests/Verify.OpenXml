@@ -29,12 +29,13 @@ public class PrefixedNamespaceTests
             });
 
         var sheets = workbookPart.Workbook.GetFirstChild<Sheets>()!;
-        sheets.Append(new Sheet
-        {
-            Id = workbookPart.GetIdOfPart(worksheetPart),
-            SheetId = 1,
-            Name = "Sheet1"
-        });
+        sheets.Append(
+            new Sheet
+            {
+                Id = workbookPart.GetIdOfPart(worksheetPart),
+                SheetId = 1,
+                Name = "Sheet1"
+            });
 
         var sheetData = worksheetPart.Worksheet.GetFirstChild<SheetData>()!;
 

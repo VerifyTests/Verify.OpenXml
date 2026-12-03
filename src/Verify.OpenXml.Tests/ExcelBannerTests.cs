@@ -65,23 +65,24 @@ public class ExcelBannerTests
         {
             writer.Write(
                 """
-                <columnMetadata xmlns="urn:test:column-metadata">
-                  <sheet name="Sheet1">
-                    <column index="1" property="Id" />
-                    <column index="2" property="Name" />
-                    <column index="3" property="Salary" />
-                  </sheet>
-                </columnMetadata>
-                """.ReplaceLineEndings("\n"));
+                    <columnMetadata xmlns="urn:test:column-metadata">
+                      <sheet name="Sheet1">
+                        <column index="1" property="Id" />
+                        <column index="2" property="Name" />
+                        <column index="3" property="Salary" />
+                      </sheet>
+                    </columnMetadata>
+                    """.ReplaceLineEndings("\n"));
         }
 
         var sheets = wbPart.Workbook.GetFirstChild<Sheets>()!;
-        sheets.Append(new Sheet
-        {
-            Id = wbPart.GetIdOfPart(wsPart),
-            SheetId = 1,
-            Name = "Sheet1"
-        });
+        sheets.Append(
+            new Sheet
+            {
+                Id = wbPart.GetIdOfPart(wsPart),
+                SheetId = 1,
+                Name = "Sheet1"
+            });
 
         return document;
 
