@@ -1,8 +1,8 @@
 // A workbook with date1904="1" counts from 1904-01-01 as day 0. Its serials were read as 1900
 // serials, so every date showed four years and a day early.
 //
-// Morph ignores date1904 and draws the dates of the 1900 system (1900-01-01 for serial 1), so the
-// page renders of Tests.Skia and Tests.ImageSharp disagree with the csv until Morph allows for it.
+// Column A is wide enough for yyyy-mm-dd, which Excel's default width is not, so the page renders of
+// Tests.Skia and Tests.ImageSharp show the dates rather than filling the cells with #.
 public class ExcelDate1904Tests
 {
     [Test]
@@ -91,7 +91,16 @@ public class ExcelDate1904Tests
             Count = 1
         };
 
-        wsPart.Worksheet = new(sheetData, dataValidations);
+        var columns = new Columns(
+            new Column
+            {
+                Min = 1,
+                Max = 1,
+                Width = 12,
+                CustomWidth = true
+            });
+
+        wsPart.Worksheet = new(columns, sheetData, dataValidations);
 
         var sheets = wbPart.Workbook.GetFirstChild<Sheets>()!;
         sheets.Append(

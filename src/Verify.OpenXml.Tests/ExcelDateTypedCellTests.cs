@@ -2,8 +2,9 @@
 // failed, so the raw text went into the csv. The workbook uses the 1904 date system to show that
 // the system, which applies only to serials, leaves these cells alone.
 //
-// Morph draws the raw text of a t="d" cell, so the page renders of Tests.Skia and Tests.ImageSharp
-// show the ISO strings until Morph reads these cells as dates.
+// The cells are formatted as dates, in a column wide enough for them, so the page renders of
+// Tests.Skia and Tests.ImageSharp show dates rather than the serials General would show. 1850-03-02
+// is a negative serial in the 1904 system, which Excel shows mirrored with a minus sign, -1957-10-31.
 public class ExcelDateTypedCellTests
 {
     [Test]
@@ -24,6 +25,28 @@ public class ExcelDateTypedCellTests
             },
             new Sheets());
 
+        var stylesPart = wbPart.AddNewPart<WorkbookStylesPart>();
+        stylesPart.Stylesheet = new(
+            new NumberingFormats(
+                new NumberingFormat
+                {
+                    NumberFormatId = 164,
+                    FormatCode = "yyyy-mm-dd hh:mm"
+                })
+            {
+                Count = 1
+            },
+            new CellFormats(
+                new CellFormat(),
+                new CellFormat
+                {
+                    NumberFormatId = 164,
+                    ApplyNumberFormat = true
+                })
+            {
+                Count = 2
+            });
+
         var wsPart = wbPart.AddNewPart<WorksheetPart>();
 
         var sheetData = new SheetData(
@@ -41,7 +64,16 @@ public class ExcelDateTypedCellTests
             DateRow(4, "06:30:00"),
             DateRow(5, "1850-03-02"));
 
-        wsPart.Worksheet = new(sheetData);
+        var columns = new Columns(
+            new Column
+            {
+                Min = 1,
+                Max = 1,
+                Width = 18,
+                CustomWidth = true
+            });
+
+        wsPart.Worksheet = new(columns, sheetData);
 
         var sheets = wbPart.Workbook.GetFirstChild<Sheets>()!;
         sheets.Append(
@@ -59,6 +91,7 @@ public class ExcelDateTypedCellTests
                 new Cell
                 {
                     CellReference = $"A{index}",
+                    StyleIndex = 1,
                     DataType = CellValues.Date,
                     CellValue = new(value)
                 })

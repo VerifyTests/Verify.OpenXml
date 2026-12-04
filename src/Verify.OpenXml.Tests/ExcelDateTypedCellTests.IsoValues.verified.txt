@@ -6,6 +6,7 @@
         Columns: [
           {
             Name: Value,
+            Width: 18.0,
             ContainsRichText: false,
             RequiredHighlight: false
           }
