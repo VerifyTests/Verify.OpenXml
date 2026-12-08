@@ -259,7 +259,7 @@ public Task VerifyExcel() =>
 [Test]
 public Task VerifyExcelStream()
 {
-    var stream = new MemoryStream(File.ReadAllBytes("sample.xlsx"));
+    var stream = new MemoryStream(ProjectFiles.sample_xlsx.ReadAllBytes());
     return Verify(stream, "xlsx");
 }
 ```
@@ -275,7 +275,7 @@ public Task VerifyExcelStream()
 [Test]
 public async Task VerifySpreadsheetDocument()
 {
-    await using var stream = File.OpenRead("sample.xlsx");
+    await using var stream = ProjectFiles.sample_xlsx.OpenRead();
     using var reader = SpreadsheetDocument.Open(stream, false);
     await Verify(reader);
 }
@@ -327,7 +327,7 @@ public Task VerifyWord() =>
 [Test]
 public Task VerifyWordStream()
 {
-    var stream = new MemoryStream(File.ReadAllBytes("sample.docx"));
+    var stream = new MemoryStream(ProjectFiles.sample_docx.ReadAllBytes());
     return Verify(stream, "docx");
 }
 ```
@@ -355,7 +355,7 @@ See [Verify Naming docs](https://github.com/VerifyTests/Verify/blob/main/docs/na
 [Test]
 public async Task VerifyWordprocessingDocument()
 {
-    await using var stream = File.OpenRead("sample.docx");
+    await using var stream = ProjectFiles.sample_docx.OpenRead();
     using var reader = WordprocessingDocument.Open(stream, false);
     await Verify(reader);
 }
@@ -388,7 +388,7 @@ public Task VerifyPowerpoint() =>
 [Test]
 public Task VerifyPowerpointStream()
 {
-    var stream = new MemoryStream(File.ReadAllBytes("sample.pptx"));
+    var stream = new MemoryStream(ProjectFiles.sample_pptx.ReadAllBytes());
     return Verify(stream, "pptx");
 }
 ```
@@ -404,7 +404,7 @@ public Task VerifyPowerpointStream()
 [Test]
 public async Task VerifyPresentationDocument()
 {
-    await using var stream = File.OpenRead("sample.pptx");
+    await using var stream = ProjectFiles.sample_pptx.OpenRead();
     using var reader = PresentationDocument.Open(stream, false);
     await Verify(reader);
 }

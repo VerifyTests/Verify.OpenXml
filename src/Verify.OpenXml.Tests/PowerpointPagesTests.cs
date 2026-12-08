@@ -24,7 +24,7 @@ public class PowerpointPagesTests
     {
         // Copied, since a stream over the bytes could not grow to hold the added slides
         var stream = new MemoryStream();
-        using (var file = File.OpenRead("sample.pptx"))
+        using (var file = ProjectFiles.sample_pptx.OpenRead())
         {
             file.CopyTo(stream);
         }

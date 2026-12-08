@@ -28,7 +28,7 @@ public class WordPagesTests
     {
         // Copied, since a stream over the bytes could not grow to hold what is added
         var stream = new MemoryStream();
-        using (var file = File.OpenRead("sample.docx"))
+        using (var file = ProjectFiles.sample_docx.OpenRead())
         {
             file.CopyTo(stream);
         }
