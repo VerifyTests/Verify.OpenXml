@@ -21,7 +21,7 @@ dotnet test --solution src/Verify.OpenXml.slnx
 dotnet test --project src/Verify.OpenXml.Tests/Verify.OpenXml.Tests.csproj --treenode-filter "/*/*/Samples/VerifyExcel"
 ```
 
-Requires .NET SDK 11.0 (`global.json` pins `11.0.100`, prerelease allowed).
+Requires .NET SDK 11.0 (see `global.json`).
 
 Tests use TUnit and target `net11.0` only. The library targets `net472;net48;net8.0;net9.0;net10.0;net11.0`.
 
