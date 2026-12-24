@@ -500,7 +500,7 @@ See [Verify Naming docs](https://github.com/VerifyTests/Verify/blob/main/docs/na
 
 ### Sharing one test suite across both backends
 
-For a worked example of running the same test suite against both backends side-by-side, see the [`Tests.Skia`](/src/Tests.Skia) and [`Tests.ImageSharp`](/src/Tests.ImageSharp) projects in this repository. Both projects link the source files from [`Tests`](/src/Tests) and use `DerivePathInfo` in their `ModuleInitializer` to redirect snapshots into the per-backend project directory:
+For a worked example of running the same test suite against both backends side-by-side, see the [`Tests.Skia`](/src/Tests.Skia) and [`Tests.ImageSharp`](/src/Tests.ImageSharp) projects in this repository. Both projects link the source files from [`Verify.OpenXml.Tests`](/src/Verify.OpenXml.Tests) and use `DerivePathInfo` in their `ModuleInitializer` to redirect snapshots into the per-backend project directory:
 
 ```cs
 [ModuleInitializer]
