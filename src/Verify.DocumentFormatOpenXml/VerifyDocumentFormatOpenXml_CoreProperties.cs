@@ -1,6 +1,6 @@
 namespace VerifyTests;
 
-public static partial class VerifyOpenXml
+public static partial class VerifyDocumentFormatOpenXml
 {
     // Reads core document properties (docProps/core.xml) for the dictionary-based Word and
     // PowerPoint infos. Creator, LastModifiedBy, Created and Modified are intentionally excluded:

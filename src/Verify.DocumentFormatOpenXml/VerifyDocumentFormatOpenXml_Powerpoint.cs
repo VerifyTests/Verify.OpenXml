@@ -4,7 +4,7 @@ using SlideId = DocumentFormat.OpenXml.Presentation.SlideId;
 
 namespace VerifyTests;
 
-public static partial class VerifyOpenXml
+public static partial class VerifyDocumentFormatOpenXml
 {
     static ConversionResult ConvertPowerpoint(Stream stream, IReadOnlyDictionary<string, object> settings)
     {

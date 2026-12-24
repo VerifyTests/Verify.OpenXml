@@ -15,7 +15,7 @@
     <PackageReference Include="SimpleInfoName" />
     <PackageReference Include="Verify" />
     <PackageReference Include="DocumentFormat.OpenXml" />
-    <ProjectReference Include="..\Verify.OpenXml\Verify.OpenXml.csproj" />
+    <ProjectReference Include="..\Verify.DocumentFormatOpenXml\Verify.DocumentFormatOpenXml.csproj" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
     <PackageReference Include="ProjectFiles" PrivateAssets="all" />
 

@@ -2,23 +2,23 @@ public class ExcelUnitTests
 {
     [Test]
     public async Task EscapeCsvValue_NoSpecial() =>
-        await Assert.That(VerifyOpenXml.EscapeCsvValue("plain")).IsEqualTo("plain");
+        await Assert.That(VerifyDocumentFormatOpenXml.EscapeCsvValue("plain")).IsEqualTo("plain");
 
     [Test]
     public async Task EscapeCsvValue_Comma() =>
-        await Assert.That(VerifyOpenXml.EscapeCsvValue("a,b")).IsEqualTo("\"a,b\"");
+        await Assert.That(VerifyDocumentFormatOpenXml.EscapeCsvValue("a,b")).IsEqualTo("\"a,b\"");
 
     [Test]
     public async Task EscapeCsvValue_Quote() =>
-        await Assert.That(VerifyOpenXml.EscapeCsvValue("say \"hi\"")).IsEqualTo("\"say \"\"hi\"\"\"");
+        await Assert.That(VerifyDocumentFormatOpenXml.EscapeCsvValue("say \"hi\"")).IsEqualTo("\"say \"\"hi\"\"\"");
 
     [Test]
     public async Task EscapeCsvValue_Newline() =>
-        await Assert.That(VerifyOpenXml.EscapeCsvValue("a\nb")).IsEqualTo("\"a\nb\"");
+        await Assert.That(VerifyDocumentFormatOpenXml.EscapeCsvValue("a\nb")).IsEqualTo("\"a\nb\"");
 
     [Test]
     public async Task EscapeCsvValue_CarriageReturn() =>
-        await Assert.That(VerifyOpenXml.EscapeCsvValue("a\rb")).IsEqualTo("\"a\rb\"");
+        await Assert.That(VerifyDocumentFormatOpenXml.EscapeCsvValue("a\rb")).IsEqualTo("\"a\rb\"");
 
     [Test]
     public async Task GetHeaderCellValue_SharedString()
@@ -33,7 +33,7 @@ public class ExcelUnitTests
             DataType = CellValues.SharedString,
             CellValue = new("1")
         };
-        await Assert.That(VerifyOpenXml.GetHeaderCellValue(cell, shared)).IsEqualTo("Second");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetHeaderCellValue(cell, shared)).IsEqualTo("Second");
     }
 
     [Test]
@@ -44,7 +44,7 @@ public class ExcelUnitTests
             DataType = CellValues.InlineString,
             InlineString = new(new Text("Inline"))
         };
-        await Assert.That(VerifyOpenXml.GetHeaderCellValue(cell, null)).IsEqualTo("Inline");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetHeaderCellValue(cell, null)).IsEqualTo("Inline");
     }
 
     [Test]
@@ -54,7 +54,7 @@ public class ExcelUnitTests
         {
             CellValue = new("42")
         };
-        await Assert.That(VerifyOpenXml.GetHeaderCellValue(cell, null)).IsEqualTo("42");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetHeaderCellValue(cell, null)).IsEqualTo("42");
     }
 
     [Test]
@@ -62,7 +62,7 @@ public class ExcelUnitTests
     {
         using var doc = CreateWorkbook(addStyles: false);
         var cell = new Cell();
-        await Assert.That(VerifyOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsFalse();
+        await Assert.That(VerifyDocumentFormatOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsFalse();
     }
 
     [Test]
@@ -73,7 +73,7 @@ public class ExcelUnitTests
         {
             StyleIndex = 0
         };
-        await Assert.That(VerifyOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsFalse();
+        await Assert.That(VerifyDocumentFormatOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsFalse();
     }
 
     [Test]
@@ -84,7 +84,7 @@ public class ExcelUnitTests
         {
             StyleIndex = 0
         };
-        await Assert.That(VerifyOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsTrue();
+        await Assert.That(VerifyDocumentFormatOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsTrue();
     }
 
     [Test]
@@ -95,7 +95,7 @@ public class ExcelUnitTests
         {
             StyleIndex = 0
         };
-        await Assert.That(VerifyOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsTrue();
+        await Assert.That(VerifyDocumentFormatOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsTrue();
     }
 
     [Test]
@@ -106,7 +106,7 @@ public class ExcelUnitTests
         {
             StyleIndex = 0
         };
-        await Assert.That(VerifyOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsTrue();
+        await Assert.That(VerifyDocumentFormatOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsTrue();
     }
 
     [Test]
@@ -117,7 +117,7 @@ public class ExcelUnitTests
         {
             StyleIndex = 0
         };
-        await Assert.That(VerifyOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsTrue();
+        await Assert.That(VerifyDocumentFormatOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsTrue();
     }
 
     [Test]
@@ -128,7 +128,7 @@ public class ExcelUnitTests
         {
             StyleIndex = 0
         };
-        await Assert.That(VerifyOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsFalse();
+        await Assert.That(VerifyDocumentFormatOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsFalse();
     }
 
     [Test]
@@ -139,7 +139,7 @@ public class ExcelUnitTests
         {
             StyleIndex = 0
         };
-        await Assert.That(VerifyOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsFalse();
+        await Assert.That(VerifyDocumentFormatOpenXml.IsCellDateFormatted(cell, doc.WorkbookPart!)).IsFalse();
     }
 
     [Test]
@@ -150,7 +150,7 @@ public class ExcelUnitTests
         wbPart.Workbook = new(new Sheets());
         var wsPart = wbPart.AddNewPart<WorksheetPart>();
         wsPart.Worksheet = new(new SheetData());
-        await Assert.That(VerifyOpenXml.GetColumnInfos(wsPart, wbPart)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetColumnInfos(wsPart, wbPart)).IsNull();
     }
 
     [Test]
@@ -195,7 +195,7 @@ public class ExcelUnitTests
 
         wsPart.Worksheet = new(columns, sheetData);
 
-        var result = VerifyOpenXml.GetColumnInfos(wsPart, wbPart)!;
+        var result = VerifyDocumentFormatOpenXml.GetColumnInfos(wsPart, wbPart)!;
         await Assert.That(result).Count().IsEqualTo(2);
         await Assert.That(result[0].Name).IsEqualTo("Name");
         await Assert.That(result[0].Width).IsEqualTo(20.5);
@@ -234,7 +234,7 @@ public class ExcelUnitTests
             });
         wsPart.Worksheet = new(sheetData);
 
-        var result = VerifyOpenXml.GetColumnInfos(wsPart, wbPart)!;
+        var result = VerifyDocumentFormatOpenXml.GetColumnInfos(wsPart, wbPart)!;
         await Assert.That(result).Count().IsEqualTo(2);
         await Assert.That(result[0].Name).IsEqualTo("Name");
         await Assert.That(result[1].Name).IsEqualTo("Age");
@@ -290,7 +290,7 @@ public class ExcelUnitTests
             });
         wsPart.Worksheet = new(sheetData);
 
-        var result = VerifyOpenXml.GetColumnInfos(wsPart, wbPart)!;
+        var result = VerifyDocumentFormatOpenXml.GetColumnInfos(wsPart, wbPart)!;
         await Assert.That(result[0].ContainsRichText).IsFalse();
         await Assert.That(result[1].ContainsRichText).IsTrue();
     }
@@ -326,7 +326,7 @@ public class ExcelUnitTests
             });
         wsPart.Worksheet = new(sheetData);
 
-        var result = VerifyOpenXml.GetColumnInfos(wsPart, wbPart)!;
+        var result = VerifyDocumentFormatOpenXml.GetColumnInfos(wsPart, wbPart)!;
         await Assert.That(result[0].ContainsRichText).IsTrue();
     }
 
@@ -351,7 +351,7 @@ public class ExcelUnitTests
             });
         wsPart.Worksheet = new(sheetData);
 
-        var result = VerifyOpenXml.GetColumnInfos(wsPart, wbPart)!;
+        var result = VerifyDocumentFormatOpenXml.GetColumnInfos(wsPart, wbPart)!;
         await Assert.That(result[0].ContainsRichText).IsFalse();
     }
 
@@ -366,7 +366,7 @@ public class ExcelUnitTests
         AddSheet(wbPart, sheets, "Alpha", 1);
         AddSheet(wbPart, sheets, "Beta", 2);
 
-        var infos = VerifyOpenXml.BuildSheetInfos(wbPart);
+        var infos = VerifyDocumentFormatOpenXml.BuildSheetInfos(wbPart);
         await Assert.That(infos.Select(_ => _.Name)).IsEquivalentTo(["Alpha", "Beta"], CollectionOrdering.Matching);
     }
 

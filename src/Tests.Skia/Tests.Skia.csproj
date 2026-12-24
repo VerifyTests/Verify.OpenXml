@@ -4,8 +4,8 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\Verify.OpenXml.Tests\**\*.cs" Exclude="..\Verify.OpenXml.Tests\obj\**\*.cs;..\Verify.OpenXml.Tests\bin\**\*.cs;..\Verify.OpenXml.Tests\ModuleInitializer.cs;..\Verify.OpenXml.Tests\GlobalUsings.cs;..\Verify.OpenXml.Tests\WordUnitTests.cs;..\Verify.OpenXml.Tests\ExcelUnitTests.cs;..\Verify.OpenXml.Tests\ExcelConvertBranchTests.cs;..\Verify.OpenXml.Tests\PowerpointUnitTests.cs" LinkBase="Tests" />
-    <None Include="..\Verify.OpenXml.Tests\sample.*;..\Verify.OpenXml.Tests\sample_*.xlsx" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="..\Verify.DocumentFormatOpenXml.Tests\**\*.cs" Exclude="..\Verify.DocumentFormatOpenXml.Tests\obj\**\*.cs;..\Verify.DocumentFormatOpenXml.Tests\bin\**\*.cs;..\Verify.DocumentFormatOpenXml.Tests\ModuleInitializer.cs;..\Verify.DocumentFormatOpenXml.Tests\GlobalUsings.cs;..\Verify.DocumentFormatOpenXml.Tests\WordUnitTests.cs;..\Verify.DocumentFormatOpenXml.Tests\ExcelUnitTests.cs;..\Verify.DocumentFormatOpenXml.Tests\ExcelConvertBranchTests.cs;..\Verify.DocumentFormatOpenXml.Tests\PowerpointUnitTests.cs" LinkBase="Tests" />
+    <None Include="..\Verify.DocumentFormatOpenXml.Tests\sample.*;..\Verify.DocumentFormatOpenXml.Tests\sample_*.xlsx" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Verify.TUnit" />
     <PackageReference Include="TUnit" />
     <PackageReference Include="Argon" />
@@ -15,7 +15,7 @@
     <PackageReference Include="Verify" />
     <PackageReference Include="DocumentFormat.OpenXml" />
     <PackageReference Include="Morph.Skia" />
-    <ProjectReference Include="..\Verify.OpenXml\Verify.OpenXml.csproj" />
+    <ProjectReference Include="..\Verify.DocumentFormatOpenXml\Verify.DocumentFormatOpenXml.csproj" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
     <PackageReference Include="ProjectFiles" PrivateAssets="all" />
   </ItemGroup>

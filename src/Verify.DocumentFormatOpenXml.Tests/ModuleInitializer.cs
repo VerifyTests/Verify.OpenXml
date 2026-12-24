@@ -4,7 +4,7 @@
 
     [ModuleInitializer]
     public static void Initialize() =>
-        VerifyOpenXml.Initialize();
+        VerifyDocumentFormatOpenXml.Initialize();
 
     #endregion
 
@@ -14,8 +14,8 @@
     [ModuleInitializer]
     public static void InitializeRendering()
     {
-        VerifyOpenXml.FontDirectory = ProjectFiles.ProjectDirectory + ".." + "Fonts";
-        VerifyOpenXml.UseLetterPageSize = false;
+        VerifyDocumentFormatOpenXml.FontDirectory = ProjectFiles.ProjectDirectory + ".." + "Fonts";
+        VerifyDocumentFormatOpenXml.UseLetterPageSize = false;
     }
 
     [ModuleInitializer]

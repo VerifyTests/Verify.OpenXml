@@ -30,14 +30,14 @@ public class WordUnitTests
     {
         var stream = new MemoryStream();
         using var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
-        await Assert.That(VerifyOpenXml.GetWordDocumentText(doc)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetWordDocumentText(doc)).IsNull();
     }
 
     [Test]
     public async Task GetWordDocumentText_EmptyBody_ReturnsNull()
     {
         using var doc = CreateDoc();
-        await Assert.That(VerifyOpenXml.GetWordDocumentText(doc)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetWordDocumentText(doc)).IsNull();
     }
 
     [Test]
@@ -45,7 +45,7 @@ public class WordUnitTests
     {
         var body = new Body(MakeParagraph("Hello"), MakeParagraph("World"));
         using var doc = CreateDoc(body);
-        var text = VerifyOpenXml.GetWordDocumentText(doc);
+        var text = VerifyDocumentFormatOpenXml.GetWordDocumentText(doc);
         await Assert.That(text).Contains("Hello");
         await Assert.That(text).Contains("World");
     }
@@ -55,7 +55,7 @@ public class WordUnitTests
     {
         var body = new Body(new Paragraph(), MakeParagraph("Only"));
         using var doc = CreateDoc(body);
-        var text = VerifyOpenXml.GetWordDocumentText(doc)!;
+        var text = VerifyDocumentFormatOpenXml.GetWordDocumentText(doc)!;
         await Assert.That(text.TrimEnd()).IsEqualTo("Only");
     }
 
@@ -64,7 +64,7 @@ public class WordUnitTests
     {
         var body = new Body(new Paragraph());
         using var doc = CreateDoc(body);
-        await Assert.That(VerifyOpenXml.GetWordDocumentText(doc)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetWordDocumentText(doc)).IsNull();
     }
 
     [Test]
@@ -78,7 +78,7 @@ public class WordUnitTests
             MakeParagraph("after"));
         using var doc = CreateDoc(body);
 
-        var text = VerifyOpenXml.GetWordDocumentText(doc)!;
+        var text = VerifyDocumentFormatOpenXml.GetWordDocumentText(doc)!;
         var lines = text.Split('\n').Select(_ => _.Trim()).Where(_ => _.Length > 0).ToList();
         await Assert.That(lines).IsEquivalentTo(["before", "cell", "after"], CollectionOrdering.Matching);
     }
@@ -94,7 +94,7 @@ public class WordUnitTests
             sdt);
         using var doc = CreateDoc(new(paragraph));
 
-        await Assert.That(VerifyOpenXml.GetWordDocumentText(doc)!.TrimEnd()).IsEqualTo("before controlled");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetWordDocumentText(doc)!.TrimEnd()).IsEqualTo("before controlled");
     }
 
     [Test]
@@ -104,7 +104,7 @@ public class WordUnitTests
             new DocumentFormat.OpenXml.Wordprocessing.SdtContentBlock(MakeParagraph("inside")));
         using var doc = CreateDoc(new(sdt));
 
-        await Assert.That(VerifyOpenXml.GetWordDocumentText(doc)!.TrimEnd()).IsEqualTo("inside");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetWordDocumentText(doc)!.TrimEnd()).IsEqualTo("inside");
     }
 
     [Test]
@@ -117,7 +117,7 @@ public class WordUnitTests
             new DocumentFormat.OpenXml.Wordprocessing.TableCell(sdt));
         using var doc = CreateDoc(new(new Table(row)));
 
-        await Assert.That(VerifyOpenXml.GetWordDocumentText(doc)!.TrimEnd()).IsEqualTo("label\tvalue");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetWordDocumentText(doc)!.TrimEnd()).IsEqualTo("label\tvalue");
     }
 
     [Test]
@@ -149,7 +149,7 @@ public class WordUnitTests
             new DocumentFormat.OpenXml.Wordprocessing.TableCell(MakeParagraph("b2")));
         var body = new Body(new Table(row1, row2));
         using var doc = CreateDoc(body);
-        var text = VerifyOpenXml.GetWordDocumentText(doc)!;
+        var text = VerifyDocumentFormatOpenXml.GetWordDocumentText(doc)!;
         await Assert.That(text).Contains("a1\tb1");
         await Assert.That(text).Contains("a2\tb2");
     }
@@ -186,14 +186,14 @@ public class WordUnitTests
     public async Task AppendWordParagraphText_Empty_ReturnsFalse()
     {
         var builder = new StringBuilder();
-        await Assert.That(VerifyOpenXml.AppendWordParagraphText(builder, new())).IsFalse();
+        await Assert.That(VerifyDocumentFormatOpenXml.AppendWordParagraphText(builder, new())).IsFalse();
         await Assert.That(builder.Length).IsZero();
     }
 
     static string Render(Paragraph paragraph)
     {
         var builder = new StringBuilder();
-        VerifyOpenXml.AppendWordParagraphText(builder, paragraph);
+        VerifyDocumentFormatOpenXml.AppendWordParagraphText(builder, paragraph);
         return builder.ToString();
     }
 
@@ -201,7 +201,7 @@ public class WordUnitTests
     public async Task GetWordDocumentFonts_NoFontTablePart_ReturnsNulls()
     {
         using var doc = CreateDoc();
-        var (fonts, embedded) = VerifyOpenXml.GetWordDocumentFonts(doc);
+        var (fonts, embedded) = VerifyDocumentFormatOpenXml.GetWordDocumentFonts(doc);
         await Assert.That(fonts).IsNull();
         await Assert.That(embedded).IsNull();
     }
@@ -239,7 +239,7 @@ public class WordUnitTests
             MakeFont("NoEmbed"),
             new WordFont());
 
-        var (fonts, embedded) = VerifyOpenXml.GetWordDocumentFonts(doc);
+        var (fonts, embedded) = VerifyDocumentFormatOpenXml.GetWordDocumentFonts(doc);
         await Assert.That(fonts).IsEquivalentTo(["Bold", "BoldItalic", "Italic", "NoEmbed", "Regular"]);
         await Assert.That(embedded).IsEquivalentTo(["Bold", "BoldItalic", "Italic", "Regular"]);
     }
@@ -250,7 +250,7 @@ public class WordUnitTests
         using var doc = CreateDoc();
         var fontPart = doc.MainDocumentPart!.AddNewPart<FontTablePart>();
         fontPart.Fonts = new(new WordFont());
-        var (fonts, embedded) = VerifyOpenXml.GetWordDocumentFonts(doc);
+        var (fonts, embedded) = VerifyDocumentFormatOpenXml.GetWordDocumentFonts(doc);
         await Assert.That(fonts).IsNull();
         await Assert.That(embedded).IsNull();
     }
@@ -259,7 +259,7 @@ public class WordUnitTests
     public async Task GetWordProperties_AllEmpty_ReturnsNull()
     {
         using var doc = CreateDoc();
-        await Assert.That(VerifyOpenXml.GetWordProperties(doc)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetWordProperties(doc)).IsNull();
     }
 
     [Test]
@@ -277,7 +277,7 @@ public class WordUnitTests
         props.ContentStatus = "Draft";
         props.Revision = "1";
 
-        var result = VerifyOpenXml.GetWordProperties(doc)!;
+        var result = VerifyDocumentFormatOpenXml.GetWordProperties(doc)!;
         await Assert.That(result["Title"]).IsEqualTo("T");
         await Assert.That(result["Subject"]).IsEqualTo("S");
         await Assert.That(result["Keywords"]).IsEqualTo("K");
@@ -294,7 +294,7 @@ public class WordUnitTests
     public async Task GetWordCustomProperties_NoPart_ReturnsNull()
     {
         using var doc = CreateDoc();
-        await Assert.That(VerifyOpenXml.GetWordCustomProperties(doc)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetWordCustomProperties(doc)).IsNull();
     }
 
     [Test]
@@ -319,7 +319,7 @@ public class WordUnitTests
                 PropertyId = pid
             });
 
-        var result = VerifyOpenXml.GetWordCustomProperties(doc)!;
+        var result = VerifyDocumentFormatOpenXml.GetWordCustomProperties(doc)!;
         await Assert.That((bool)result["BoolProp"]!).IsTrue();
         await Assert.That(result["IntProp"]).IsEqualTo(42);
         await Assert.That(result["FloatProp"]).IsEqualTo(1.5f);
@@ -335,7 +335,7 @@ public class WordUnitTests
         using var doc = CreateDoc();
         var part = doc.AddCustomFilePropertiesPart();
         part.Properties = new();
-        await Assert.That(VerifyOpenXml.GetWordCustomProperties(doc)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetWordCustomProperties(doc)).IsNull();
     }
 
     static Paragraph MakeParagraph(string text) =>

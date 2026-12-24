@@ -6,7 +6,7 @@ namespace VerifyTests;
 /// told what to use in its place.
 /// </summary>
 [Obsolete(
-    "OpenXmlOutputs and the outputs argument of Initialize are replaced by settings of Verify: VerifierSettings.ExcludeDerivedTargets(\"png\") to leave out the page images, VerifierSettings.PageText(PageTextPlacement.None) to leave out the text and VerifierSettings.ExcludeDerivedTargets(\"csv\") to leave out the csv files. See https://github.com/VerifyTests/Verify.OpenXml#migrating-from-1x",
+    "OpenXmlOutputs and the outputs argument of Initialize are replaced by settings of Verify: VerifierSettings.ExcludeDerivedTargets(\"png\") to leave out the page images, VerifierSettings.PageText(PageTextPlacement.None) to leave out the text and VerifierSettings.ExcludeDerivedTargets(\"csv\") to leave out the csv files. See https://github.com/VerifyTests/Verify.DocumentFormatOpenXml#migrating-from-1x",
     true)]
 [Flags]
 public enum OpenXmlOutputs

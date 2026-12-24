@@ -8,7 +8,7 @@ using WordHyperlink = DocumentFormat.OpenXml.Wordprocessing.Hyperlink;
 
 namespace VerifyTests;
 
-public static partial class VerifyOpenXml
+public static partial class VerifyDocumentFormatOpenXml
 {
     static ConversionResult ConvertWord(Stream stream, IReadOnlyDictionary<string, object> settings)
     {

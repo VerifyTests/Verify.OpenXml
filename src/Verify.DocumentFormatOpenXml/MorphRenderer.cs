@@ -112,9 +112,9 @@ static class MorphRenderer
         new()
         {
             DeterministicRendering = true,
-            FontDirectory = VerifyOpenXml.FontDirectory,
-            DefaultFont = VerifyOpenXml.DefaultFont,
-            UseLetterPageSize = VerifyOpenXml.UseLetterPageSize
+            FontDirectory = VerifyDocumentFormatOpenXml.FontDirectory,
+            DefaultFont = VerifyDocumentFormatOpenXml.DefaultFont,
+            UseLetterPageSize = VerifyDocumentFormatOpenXml.UseLetterPageSize
         };
 }
 #endif

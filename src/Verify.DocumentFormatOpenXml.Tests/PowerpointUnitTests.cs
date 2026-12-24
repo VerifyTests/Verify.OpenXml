@@ -6,7 +6,7 @@ public class PowerpointUnitTests
     public async Task GetPowerpointProperties_AllEmpty_ReturnsNull()
     {
         using var doc = CreateEmptyDoc();
-        await Assert.That(VerifyOpenXml.GetPowerpointProperties(doc)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetPowerpointProperties(doc)).IsNull();
     }
 
     [Test]
@@ -24,7 +24,7 @@ public class PowerpointUnitTests
         props.ContentStatus = "Draft";
         props.Revision = "1";
 
-        var result = VerifyOpenXml.GetPowerpointProperties(doc)!;
+        var result = VerifyDocumentFormatOpenXml.GetPowerpointProperties(doc)!;
         await Assert.That(result["Title"]).IsEqualTo("T");
         await Assert.That(result["Revision"]).IsEqualTo("1");
         // Creator and LastModifiedBy are intentionally omitted (DeterministicIoPackaging strips them).
@@ -36,7 +36,7 @@ public class PowerpointUnitTests
     public async Task GetPowerpointInfo_NoProperties_ReturnsNull()
     {
         using var doc = CreateEmptyDoc();
-        await Assert.That(VerifyOpenXml.GetPowerpointInfo(doc)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetPowerpointInfo(doc)).IsNull();
     }
 
     [Test]
@@ -45,7 +45,7 @@ public class PowerpointUnitTests
         using var doc = CreateEmptyDoc();
         doc.PackageProperties.Title = "T";
 
-        var info = VerifyOpenXml.GetPowerpointInfo(doc)!;
+        var info = VerifyDocumentFormatOpenXml.GetPowerpointInfo(doc)!;
         await Assert.That(info.Properties["Title"]).IsEqualTo("T");
     }
 
@@ -53,7 +53,7 @@ public class PowerpointUnitTests
     public async Task GetSlides_NoSlides()
     {
         using var doc = CreateEmptyDoc();
-        await Assert.That(VerifyOpenXml.GetSlides(doc).Count).IsZero();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetSlides(doc).Count).IsZero();
     }
 
     [Test]
@@ -64,10 +64,10 @@ public class PowerpointUnitTests
         AddSlide(presPart, "First");
         AddSlide(presPart, "Second");
 
-        var slides = VerifyOpenXml.GetSlides(doc);
+        var slides = VerifyDocumentFormatOpenXml.GetSlides(doc);
         await Assert.That(slides.Count).IsEqualTo(2);
-        await Assert.That(VerifyOpenXml.GetSlideText(slides[0])).IsEqualTo("First");
-        await Assert.That(VerifyOpenXml.GetSlideText(slides[1])).IsEqualTo("Second");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetSlideText(slides[0])).IsEqualTo("First");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetSlideText(slides[1])).IsEqualTo("Second");
     }
 
     // p:sldIdLst is the order the slides are shown in, and so the order of the rendered pages. The
@@ -85,10 +85,10 @@ public class PowerpointUnitTests
         moved.Remove();
         slideIds.Append(moved);
 
-        var slides = VerifyOpenXml.GetSlides(doc);
+        var slides = VerifyDocumentFormatOpenXml.GetSlides(doc);
         await Assert.That(slides.Count).IsEqualTo(2);
-        await Assert.That(VerifyOpenXml.GetSlideText(slides[0])).IsEqualTo("Second");
-        await Assert.That(VerifyOpenXml.GetSlideText(slides[1])).IsEqualTo("First");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetSlideText(slides[0])).IsEqualTo("Second");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetSlideText(slides[1])).IsEqualTo("First");
     }
 
     // A slide part p:sldIdLst does not list is not in the deck: PowerPoint does not show it, and
@@ -101,9 +101,9 @@ public class PowerpointUnitTests
         AddSlide(presPart, "Listed");
         presPart.AddNewPart<SlidePart>().Slide = BuildSlide();
 
-        var slides = VerifyOpenXml.GetSlides(doc);
+        var slides = VerifyDocumentFormatOpenXml.GetSlides(doc);
         await Assert.That(slides.Count).IsEqualTo(1);
-        await Assert.That(VerifyOpenXml.GetSlideText(slides[0])).IsEqualTo("Listed");
+        await Assert.That(VerifyDocumentFormatOpenXml.GetSlideText(slides[0])).IsEqualTo("Listed");
     }
 
     [Test]
@@ -113,8 +113,8 @@ public class PowerpointUnitTests
         var presPart = doc.PresentationPart!;
         var slidePart = AddEmptySlide(presPart);
 
-        await Assert.That(VerifyOpenXml.GetSlides(doc).Count).IsEqualTo(1);
-        await Assert.That(VerifyOpenXml.GetSlideText(slidePart)).IsNull();
+        await Assert.That(VerifyDocumentFormatOpenXml.GetSlides(doc).Count).IsEqualTo(1);
+        await Assert.That(VerifyDocumentFormatOpenXml.GetSlideText(slidePart)).IsNull();
     }
 
     [Test]
@@ -135,7 +135,7 @@ public class PowerpointUnitTests
                 new GroupShapeProperties(new A.TransformGroup()))));
 
         var builder = new StringBuilder();
-        await Assert.That(VerifyOpenXml.AppendSlideText(builder, slidePart)).IsFalse();
+        await Assert.That(VerifyDocumentFormatOpenXml.AppendSlideText(builder, slidePart)).IsFalse();
         await Assert.That(builder.Length).IsZero();
     }
 
@@ -146,7 +146,7 @@ public class PowerpointUnitTests
         var presPart = doc.PresentationPart!;
         var slidePart = AddSlide(presPart, "Line1", "Line2");
         var builder = new StringBuilder();
-        await Assert.That(VerifyOpenXml.AppendSlideText(builder, slidePart)).IsTrue();
+        await Assert.That(VerifyDocumentFormatOpenXml.AppendSlideText(builder, slidePart)).IsTrue();
         var text = builder.ToString();
         await Assert.That(text).Contains("Line1");
         await Assert.That(text).Contains("Line2");
@@ -162,7 +162,7 @@ public class PowerpointUnitTests
             new A.Paragraph(),
             new A.Paragraph(new A.Run(new A.RunProperties(), new A.Text("Only"))));
         var builder = new StringBuilder();
-        VerifyOpenXml.AppendSlideText(builder, slidePart);
+        VerifyDocumentFormatOpenXml.AppendSlideText(builder, slidePart);
         await Assert.That(builder.ToString()).IsEqualTo("Only");
     }
 

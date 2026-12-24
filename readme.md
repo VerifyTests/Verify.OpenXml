@@ -1,8 +1,8 @@
-# <img src="/src/icon.png" height="30px"> Verify.OpenXML
+# <img src="/src/icon.png" height="30px"> Verify.DocumentFormatOpenXml
 
 [![Discussions](https://img.shields.io/badge/Verify-Discussions-yellow?svg=true&label=)](https://github.com/orgs/VerifyTests/discussions)
-[![Build status](https://github.com/VerifyTests/Verify.OpenXml/actions/workflows/build.yml/badge.svg)](https://github.com/VerifyTests/Verify.OpenXml/actions/workflows/build.yml)
-[![NuGet Status](https://img.shields.io/nuget/v/Verify.OpenXML.svg)](https://www.nuget.org/packages/Verify.OpenXML/)
+[![Build status](https://github.com/VerifyTests/Verify.DocumentFormatOpenXml/actions/workflows/build.yml/badge.svg)](https://github.com/VerifyTests/Verify.DocumentFormatOpenXml/actions/workflows/build.yml)
+[![NuGet Status](https://img.shields.io/nuget/v/Verify.DocumentFormatOpenXml.svg)](https://www.nuget.org/packages/Verify.DocumentFormatOpenXml/)
 
 Extends [Verify](https://github.com/VerifyTests/Verify) to allow verification of Word, Excel, and PowerPoint documents via [OpenXML](https://github.com/dotnet/Open-XML-SDK/).<!-- singleLineInclude: intro. path: /docs/intro.include.md -->
 
@@ -54,33 +54,33 @@ How the files of a document are named, where its text goes, and which of them ar
 <!-- include: sponsors. path: /docs/sponsors.include.md -->
 ### Entity Framework Extensions
 
-[Entity Framework Extensions](https://entityframework-extensions.net/?utm_source=simoncropp&utm_medium=Verify.OpenXML) is a major sponsor and is proud to contribute to the development this project.
+[Entity Framework Extensions](https://entityframework-extensions.net/?utm_source=simoncropp&utm_medium=Verify.DocumentFormatOpenXml) is a major sponsor and is proud to contribute to the development this project.
 
-[![Entity Framework Extensions](https://raw.githubusercontent.com/VerifyTests/Verify.OpenXML/refs/heads/main/docs/zzz.png)](https://entityframework-extensions.net/?utm_source=simoncropp&utm_medium=Verify.OpenXML)
+[![Entity Framework Extensions](https://raw.githubusercontent.com/VerifyTests/Verify.DocumentFormatOpenXml/refs/heads/main/docs/zzz.png)](https://entityframework-extensions.net/?utm_source=simoncropp&utm_medium=Verify.DocumentFormatOpenXml)
 
 ### Developed using JetBrains IDEs
 
-[![JetBrains logo.](https://raw.githubusercontent.com/VerifyTests/Verify.OpenXml/main/docs/jetbrains.png)](https://jb.gg/OpenSourceSupport)<!-- endInclude -->
+[![JetBrains logo.](https://raw.githubusercontent.com/VerifyTests/Verify.DocumentFormatOpenXml/main/docs/jetbrains.png)](https://jb.gg/OpenSourceSupport)<!-- endInclude -->
 
 
 ## NuGet
 
- * https://nuget.org/packages/Verify.OpenXML
+ * https://nuget.org/packages/Verify.DocumentFormatOpenXml
 
 
 ## Usage
 
 
-### Enable Verify.OpenXml
+### Enable Verify.DocumentFormatOpenXml
 
 <!-- snippet: enable -->
 <a id='snippet-enable'></a>
 ```cs
 [ModuleInitializer]
 public static void Initialize() =>
-    VerifyOpenXml.Initialize();
+    VerifyDocumentFormatOpenXml.Initialize();
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/ModuleInitializer.cs#L3-L9' title='Snippet source file'>snippet source</a> | <a href='#snippet-enable' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/ModuleInitializer.cs#L3-L9' title='Snippet source file'>snippet source</a> | <a href='#snippet-enable' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -91,18 +91,18 @@ Another plugin can convert the same documents, for example [Verify.OfficeIMO](ht
  * **Types** (`WordprocessingDocument`, `SpreadsheetDocument`, `PresentationDocument`): the converter registered **first** is used.
  * **Extensions** (`docx`, `xlsx`, `pptx`, as streams or with `VerifyFile`): the converter registered **last** is used.
 
-`VerifyOpenXml.Initialize` registers both kinds. So to have Verify.OpenXml convert everything, initialize it after the other plugin, from the same method (separate `[ModuleInitializer]` methods give no order that is clear from the code):
+`VerifyDocumentFormatOpenXml.Initialize` registers both kinds. So to have Verify.DocumentFormatOpenXml convert everything, initialize it after the other plugin, from the same method (separate `[ModuleInitializer]` methods give no order that is clear from the code):
 
 ```cs
 [ModuleInitializer]
 public static void Initialize()
 {
     VerifyOfficeIMO.Initialize();
-    VerifyOpenXml.Initialize();
+    VerifyDocumentFormatOpenXml.Initialize();
 }
 ```
 
-That holds as long as the other plugin has not registered the Open XML SDK types (for Verify.OfficeIMO, `VerifyOfficeIMO.RegisterOpenXml`) before `VerifyOpenXml.Initialize` runs. See [Using with Verify.OpenXml](https://github.com/VerifyTests/Verify.OfficeIMO#using-with-verifyopenxml) for the other splits.
+That holds as long as the other plugin has not registered the Open XML SDK types (for Verify.OfficeIMO, `VerifyOfficeIMO.RegisterOpenXml`) before `VerifyDocumentFormatOpenXml.Initialize` runs. See [Using with Verify.DocumentFormatOpenXml](https://github.com/VerifyTests/Verify.OfficeIMO#using-with-verifyopenxml) for the other splits.
 
 
 ### The files
@@ -134,7 +134,7 @@ Hello World! This is a sample Word document.
 This is the second paragraph with some more text.
 }
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.VerifyWord.verified.txt#L1-L11' title='Snippet source file'>snippet source</a> | <a href='#snippet-Samples.VerifyWord.verified.txt' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.VerifyWord.verified.txt#L1-L11' title='Snippet source file'>snippet source</a> | <a href='#snippet-Samples.VerifyWord.verified.txt' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 A presentation is read slide by slide, so the text of a slide is under its page:
@@ -157,7 +157,7 @@ A presentation is read slide by slide, so the text of a slide is under its page:
   ]
 }
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.VerifyPowerpoint.verified.txt#L1-L14' title='Snippet source file'>snippet source</a> | <a href='#snippet-Samples.VerifyPowerpoint.verified.txt' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.VerifyPowerpoint.verified.txt#L1-L14' title='Snippet source file'>snippet source</a> | <a href='#snippet-Samples.VerifyPowerpoint.verified.txt' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `PageCount` is the number of slides of a presentation. The pages of a Word document and of a workbook only exist once they are laid out, so their `PageCount` is written when the pages are [rendered](#render-pages-to-png-opt-in).
@@ -177,7 +177,7 @@ public Task ExcludeRenderedPages() =>
     VerifyFile("sample.docx")
         .ExcludeDerivedTargets("png");
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L147-L154' title='Snippet source file'>snippet source</a> | <a href='#snippet-ExcludeRenderedPages' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L147-L154' title='Snippet source file'>snippet source</a> | <a href='#snippet-ExcludeRenderedPages' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 `ExcludeDerivedTargets("csv")` leaves out the sheets of a workbook the same way, and [`ExcludeTargets`](#exclude-the-document) the document itself.
@@ -193,7 +193,7 @@ public Task PageTextPerPage() =>
         .PageText(PageTextPlacement.PerPage)
         .ExcludeDerivedTargets("png");
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L137-L145' title='Snippet source file'>snippet source</a> | <a href='#snippet-PageTextPerPage' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L137-L145' title='Snippet source file'>snippet source</a> | <a href='#snippet-PageTextPerPage' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 What these leave out is not produced at all (pages are not rendered, text is not read, sheets are not converted), so they also save work.
@@ -211,7 +211,7 @@ public async Task PagesToInclude()
         .PagesToInclude(2);
 }
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/PowerpointPagesTests.cs#L9-L19' title='Snippet source file'>snippet source</a> | <a href='#snippet-PagesToInclude' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/PowerpointPagesTests.cs#L9-L19' title='Snippet source file'>snippet source</a> | <a href='#snippet-PagesToInclude' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 It applies to pages: their images, their text, and for a workbook the csv of the sheet. A page of a workbook is a sheet, numbered in tab order, hidden or not, so the csv of a sheet is left out with its page whether or not there is a rendering backend. The info file of a workbook still lists every sheet. The text of a Word document that is read as one text, for want of a rendering backend, belongs to no page, so it is verified whole. A paragraph or a row of a table that runs over the end of a page is divided where the page ends. The text by page is that of the body as it is laid out, so a list paragraph starts with its marker. A document is also rendered whole, so the pages left out are still drawn before they are dropped.
@@ -224,7 +224,7 @@ Each can also be set for every test, on `VerifierSettings`:
 [ModuleInitializer]
 public static void Initialize()
 {
-    VerifyOpenXml.Initialize();
+    VerifyDocumentFormatOpenXml.Initialize();
 
     // For every test: no text and no rendered pages
     VerifierSettings.PageText(PageTextPlacement.None);
@@ -247,7 +247,7 @@ public static void Initialize()
 public Task VerifyExcel() =>
     VerifyFile("sample.xlsx");
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L3-L9' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyExcel' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L3-L9' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyExcel' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -263,7 +263,7 @@ public Task VerifyExcelStream()
     return Verify(stream, "xlsx");
 }
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L36-L45' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyExcelStream' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L36-L45' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyExcelStream' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -280,7 +280,7 @@ public async Task VerifySpreadsheetDocument()
     await Verify(reader);
 }
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L24-L34' title='Snippet source file'>snippet source</a> | <a href='#snippet-SpreadsheetDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L24-L34' title='Snippet source file'>snippet source</a> | <a href='#snippet-SpreadsheetDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -299,7 +299,7 @@ The sheet `Sheet1`, as `Samples.VerifyExcel#Sheet1.verified.csv`:
 5,Nereida,Magwood,Female,United States,2016-08-16,58,2468,2526
 6,Gaston,Brumm,Male,United States,2015-05-21,24,2554,2578
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.VerifyExcel%23Sheet1.verified.csv#L1-L7' title='Snippet source file'>snippet source</a> | <a href='#snippet-Samples.VerifyExcel#Sheet1.verified.csv' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.VerifyExcel%23Sheet1.verified.csv#L1-L7' title='Snippet source file'>snippet source</a> | <a href='#snippet-Samples.VerifyExcel#Sheet1.verified.csv' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -315,7 +315,7 @@ The sheet `Sheet1`, as `Samples.VerifyExcel#Sheet1.verified.csv`:
 public Task VerifyWord() =>
     VerifyFile("sample.docx");
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L47-L53' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyWord' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L47-L53' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyWord' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -331,7 +331,7 @@ public Task VerifyWordStream()
     return Verify(stream, "docx");
 }
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L67-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyWordStream' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L67-L76' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyWordStream' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -360,7 +360,7 @@ public async Task VerifyWordprocessingDocument()
     await Verify(reader);
 }
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L55-L65' title='Snippet source file'>snippet source</a> | <a href='#snippet-WordprocessingDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L55-L65' title='Snippet source file'>snippet source</a> | <a href='#snippet-WordprocessingDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -376,7 +376,7 @@ public async Task VerifyWordprocessingDocument()
 public Task VerifyPowerpoint() =>
     VerifyFile("sample.pptx");
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L78-L84' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyPowerpoint' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L78-L84' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyPowerpoint' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -392,7 +392,7 @@ public Task VerifyPowerpointStream()
     return Verify(stream, "pptx");
 }
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L126-L135' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyPowerpointStream' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L126-L135' title='Snippet source file'>snippet source</a> | <a href='#snippet-VerifyPowerpointStream' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -409,18 +409,18 @@ public async Task VerifyPresentationDocument()
     await Verify(reader);
 }
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L114-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-PresentationDocument' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L114-L124' title='Snippet source file'>snippet source</a> | <a href='#snippet-PresentationDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
 ## Render pages to PNG (opt-in)
 
-Verify.OpenXml can additionally snapshot a rendered PNG of every page of a `.docx`, `.xlsx`, or `.pptx` using the [Morph](https://github.com/SimonCropp/Morph) renderer. This catches visual regressions (layout, fonts, images, tables) that the text-based snapshot would miss.
+Verify.DocumentFormatOpenXml can additionally snapshot a rendered PNG of every page of a `.docx`, `.xlsx`, or `.pptx` using the [Morph](https://github.com/SimonCropp/Morph) renderer. This catches visual regressions (layout, fonts, images, tables) that the text-based snapshot would miss.
 
 
 ### Enabling rendering
 
-The base [`Morph`](https://nuget.org/packages/Morph) package is referenced automatically by Verify.OpenXml on `net10.0`. To turn on rendering, add **exactly one** backend package to the test project:
+The base [`Morph`](https://nuget.org/packages/Morph) package is referenced automatically by Verify.DocumentFormatOpenXml on `net10.0`. To turn on rendering, add **exactly one** backend package to the test project:
 
 [`Morph.Skia`](https://nuget.org/packages/Morph.Skia) — uses [SkiaSharp](https://github.com/mono/SkiaSharp):
 
@@ -434,7 +434,7 @@ or [`Morph.ImageSharp`](https://nuget.org/packages/Morph.ImageSharp) — uses [I
 <PackageReference Include="Morph.ImageSharp" />
 ```
 
-The backend is detected at runtime by probing for the assembly. No code changes are needed in `ModuleInitializer.cs` — the existing `VerifyOpenXml.Initialize()` call picks it up automatically.
+The backend is detected at runtime by probing for the assembly. No code changes are needed in `ModuleInitializer.cs` — the existing `VerifyDocumentFormatOpenXml.Initialize()` call picks it up automatically.
 
 
 ### Output
@@ -500,13 +500,13 @@ See [Verify Naming docs](https://github.com/VerifyTests/Verify/blob/main/docs/na
 
 ### Sharing one test suite across both backends
 
-For a worked example of running the same test suite against both backends side-by-side, see the [`Tests.Skia`](/src/Tests.Skia) and [`Tests.ImageSharp`](/src/Tests.ImageSharp) projects in this repository. Both projects link the source files from [`Verify.OpenXml.Tests`](/src/Verify.OpenXml.Tests) and use `DerivePathInfo` in their `ModuleInitializer` to redirect snapshots into the per-backend project directory:
+For a worked example of running the same test suite against both backends side-by-side, see the [`Tests.Skia`](/src/Tests.Skia) and [`Tests.ImageSharp`](/src/Tests.ImageSharp) projects in this repository. Both projects link the source files from [`Verify.DocumentFormatOpenXml.Tests`](/src/Verify.DocumentFormatOpenXml.Tests) and use `DerivePathInfo` in their `ModuleInitializer` to redirect snapshots into the per-backend project directory:
 
 ```cs
 [ModuleInitializer]
 public static void Initialize()
 {
-    VerifyOpenXml.Initialize();
+    VerifyDocumentFormatOpenXml.Initialize();
 
     var projectDir = ProjectDir();
     Verifier.DerivePathInfo(
@@ -534,7 +534,7 @@ public Task ExcludeExcel() =>
     VerifyFile("sample.xlsx")
         .ExcludeTargets("xlsx");
 ```
-<sup><a href='/src/Verify.OpenXml.Tests/Samples.cs#L86-L94' title='Snippet source file'>snippet source</a> | <a href='#snippet-ExcludeExcel' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/Verify.DocumentFormatOpenXml.Tests/Samples.cs#L86-L94' title='Snippet source file'>snippet source</a> | <a href='#snippet-ExcludeExcel' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The same applies to `docx` and `pptx`. To exclude for every test, call `VerifierSettings.ExcludeTargets("xlsx")` at initialization.
@@ -565,7 +565,7 @@ Version 2 moves to the paged document support in Verify 33.3. Pages and single s
 So `Initialize(OpenXmlOutputs.Csv)` becomes:
 
 ```cs
-VerifyOpenXml.Initialize();
+VerifyDocumentFormatOpenXml.Initialize();
 VerifierSettings.PageText(PageTextPlacement.None);
 VerifierSettings.ExcludeDerivedTargets("png");
 ```

@@ -14,6 +14,6 @@
   <Project Path="StaticSettingsTests/StaticSettingsTests.csproj" />
   <Project Path="Tests.Skia/Tests.Skia.csproj" />
   <Project Path="Tests.ImageSharp/Tests.ImageSharp.csproj" />
-  <Project Path="Verify.OpenXml.Tests/Verify.OpenXml.Tests.csproj" />
-  <Project Path="Verify.OpenXml/Verify.OpenXml.csproj" />
+  <Project Path="Verify.DocumentFormatOpenXml.Tests/Verify.DocumentFormatOpenXml.Tests.csproj" />
+  <Project Path="Verify.DocumentFormatOpenXml/Verify.DocumentFormatOpenXml.csproj" />
 </Solution>

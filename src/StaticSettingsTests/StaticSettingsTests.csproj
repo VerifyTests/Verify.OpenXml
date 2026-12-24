@@ -12,11 +12,11 @@
     <PackageReference Include="SimpleInfoName" />
     <PackageReference Include="Verify" />
     <PackageReference Include="DocumentFormat.OpenXml" />
-    <ProjectReference Include="..\Verify.OpenXml\Verify.OpenXml.csproj" />
+    <ProjectReference Include="..\Verify.DocumentFormatOpenXml\Verify.DocumentFormatOpenXml.csproj" />
     <PackageReference Include="ProjectDefaults" PrivateAssets="all" />
     <PackageReference Include="ProjectFiles" PrivateAssets="all" />
 
-    <None Include="..\Verify.OpenXml.Tests\sample.xlsx" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\Verify.OpenXml.Tests\sample.docx" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Verify.DocumentFormatOpenXml.Tests\sample.xlsx" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Verify.DocumentFormatOpenXml.Tests\sample.docx" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

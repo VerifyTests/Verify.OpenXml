@@ -1,6 +1,6 @@
 namespace VerifyTests;
 
-public static partial class VerifyOpenXml
+public static partial class VerifyDocumentFormatOpenXml
 {
     // Surfaces user-defined custom file properties (docProps/custom.xml) as a name → typed-value
     // map, mapping each entry to its variant type where possible. Shared by the Excel and Word

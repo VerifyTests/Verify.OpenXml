@@ -6,7 +6,7 @@ using CommentText = DocumentFormat.OpenXml.Spreadsheet.CommentText;
 
 namespace VerifyTests;
 
-public static partial class VerifyOpenXml
+public static partial class VerifyDocumentFormatOpenXml
 {
     static ConversionResult ConvertExcel(Stream stream, IReadOnlyDictionary<string, object> settings)
     {
@@ -178,7 +178,7 @@ public static partial class VerifyOpenXml
     /// <c>&lt;sheet&gt;</c> are surfaced on <see cref="SheetInfo.Metadata"/>; all non-<c>index</c>
     /// attributes on <c>&lt;column&gt;</c> are surfaced on <see cref="ColumnInfo.Metadata"/>.
     /// Producers can attach arbitrary key/value annotations at either level without coordinating
-    /// schema changes with Verify.OpenXml.
+    /// schema changes with Verify.DocumentFormatOpenXml.
     /// </summary>
     static Dictionary<string, SheetMetadata> ReadSheetMetadata(WorkbookPart workbookPart)
     {

@@ -5,7 +5,7 @@ public static class ModuleInitializer
     [ModuleInitializer]
     public static void Initialize()
     {
-        VerifyOpenXml.Initialize();
+        VerifyDocumentFormatOpenXml.Initialize();
 
         // For every test: no text and no rendered pages
         VerifierSettings.PageText(PageTextPlacement.None);

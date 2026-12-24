@@ -1,6 +1,6 @@
 ﻿namespace VerifyTests;
 
-public static partial class VerifyOpenXml
+public static partial class VerifyDocumentFormatOpenXml
 {
     public static bool Initialized { get; private set; }
 
